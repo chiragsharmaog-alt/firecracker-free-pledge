@@ -8,7 +8,7 @@
 window.FFP_DATA = (() => {
   'use strict';
 
-  const SITE_URL = '[YOUR_NETLIFY_URL]';
+  const SITE_URL = 'https://chiragsharmaog-alt.github.io/firecracker-free-pledge';
 
   /** Conversion & reference constants */
   const CONSTANTS = {
