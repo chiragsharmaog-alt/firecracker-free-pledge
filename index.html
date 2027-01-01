@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F766E" />
+
+  <title>Firecracker-Free Pledge — Measure the Impact. Take the Pledge. Share It.</title>
+  <meta name="description" content="Estimate the toxic PM2.5 smoke avoided by skipping eight common Indian firecrackers, inspect peer-reviewed sources, and generate a personalized shareable pledge certificate." />
+
+  <!-- Open Graph / WhatsApp / Facebook preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Firecracker-Free Pledge" />
+  <meta property="og:title" content="Firecracker-Free Pledge — Measure Your Clean-Air Impact" />
+  <meta property="og:description" content="Select the firecrackers you're skipping to estimate the PM2.5 smoke avoided—then create a personalized certificate for family, friends, your housing society, or WhatsApp groups." />
+  <meta property="og:url" content="[YOUR_NETLIFY_URL]" />
+  <meta property="og:image" content="[YOUR_NETLIFY_URL]/og-preview.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Firecracker-Free Pledge" />
+  <meta name="twitter:description" content="Measure the fine-particle smoke you avoid by celebrating firecracker-free—and share your personalized pledge certificate." />
+  <meta name="twitter:image" content="[YOUR_NETLIFY_URL]/og-preview.png" />
+
+  <!-- Favicon (inline SVG leaf-spark emblem) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F766E'/%3E%3Cpath d='M32 13c11 8 16 17 16 26a16 16 0 1 1-32 0c0-9 5-18 16-26Z' fill='%23FAF7F2'/%3E%3Cpath d='M32 23v24M32 36l7-6M32 41l-6-5' stroke='%230F766E' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Fraunces (certificate serif), Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#calculator">Skip to calculator</a>
+
+  <!-- Ambient background canvas / DOM particles shifting from soot -> clean-air sparkles -->
+  <div id="ambient-layer" class="ambient-layer" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Firecracker-Free Pledge Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="#0F766E"/>
+            <path d="M18 7.5C24.2 12.2 27 17.5 27 22.3a9 9 0 1 1-18 0C9 17.5 11.8 12.2 18 7.5Z" fill="#FAF7F2"/>
+            <path d="M18 14v13M18 21l4-3.6M18 24l-3.6-3" stroke="#0F766E" stroke-width="2.1" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">Firecracker-Free <span>Pledge</span></span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#calculator" class="nav-link">Calculator</a>
+        <a href="#certificate" class="nav-link">Certificate</a>
+        <button type="button" class="nav-link nav-btn" data-open-modal="sources-modal">
+          Sources<span class="hide-xs"> &amp; Methodology</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">Measure the Impact. Take the Pledge. Share It.</p>
+        <h1 class="hero-title">Firecracker-Free Pledge</h1>
+        <p class="hero-lead">
+          I wanted to turn this idea into something practical rather than just another social-media appeal.
+          Select the firecrackers you might otherwise have used across eight common categories to estimate the
+          toxic fine-particle smoke you avoid—then generate a personalized certificate to share with family,
+          friends, your housing society, or WhatsApp groups.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#calculator" class="btn btn-primary btn-lg">Start Calculating</a>
+          <a href="#certificate" class="btn btn-secondary btn-lg">Skip to Pledge Certificate</a>
+        </div>
+
+        <p class="hero-trust">
+          <span class="trust-dot" aria-hidden="true"></span>
+          Transparent educational estimates built from peer-reviewed Indian data
+          <button type="button" class="cite-badge" data-cite="1" aria-label="Source 1: Lung India 2019">[1]</button>
+          — zero tracking, runs locally in your browser.
+        </p>
+      </div>
+    </section>
+
+    <!-- Live Impact Summary KPI Section -->
+    <section id="impact-summary" class="impact-section" aria-label="Live clean-air impact estimates">
+      <div class="container">
+        <div class="kpi-grid">
+          <!-- KPI 1: PM2.5 Avoided -->
+          <article class="kpi-card kpi-card--primary">
+            <div class="kpi-head">
+              <span class="kpi-label">Total PM<sub>2.5</sub> Avoided</span>
+              <button type="button" class="info-btn" data-info="pm25" aria-label="How total PM2.5 is calculated">ⓘ</button>
+            </div>
+            <div class="kpi-value-row">
+              <span class="kpi-value" id="kpi-pm25">0</span>
+              <span class="kpi-unit">g</span>
+            </div>
+            <p class="kpi-sub" id="kpi-pm25-range">Select crackers below to estimate</p>
+          </article>
+
+          <!-- KPI 2: BS-VI Car Hours -->
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">BS-VI Car-Driving Hours</span>
+              <button type="button" class="info-btn" data-info="car" aria-label="About car-driving hours equivalence">ⓘ</button>
+            </div>
+            <div class="kpi-value-row">
+              <span class="kpi-prefix" aria-hidden="true">~</span>
+              <span class="kpi-value" id="kpi-car">0</span>
+              <span class="kpi-unit">hrs</span>
+            </div>
+            <p class="kpi-not-co2">Equivalent fine-particle exhaust — <strong>NOT CO₂</strong></p>
+          </article>
+
+          <!-- KPI 3: Cigarette-Smoke Equiv -->
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Cigarette-Smoke Equiv.</span>
+              <button type="button" class="info-btn" data-info="cig" aria-label="About closed-room cigarette-smoke equivalent">ⓘ</button>
+            </div>
+            <div class="kpi-value-row">
+              <span class="kpi-prefix" aria-hidden="true">~</span>
+              <span class="kpi-value" id="kpi-cig">0</span>
+              <span class="kpi-unit">cigs</span>
+            </div>
+            <p class="kpi-sub">
+              50 m³ closed-room peak ratio
+              <button type="button" class="cite-badge" data-cite="2" aria-label="Source 2: IndiaSpend CRF benchmark">[2]</button>
+            </p>
+          </article>
+
+          <!-- KPI 4: Clean-Air Volume Protected -->
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Clean-Air Volume Protected</span>
+              <button type="button" class="info-btn" data-info="air" aria-label="About India NAAQS vs WHO clean-air volume">ⓘ</button>
+            </div>
+            <div class="kpi-value-row">
+              <span class="kpi-prefix" aria-hidden="true">~</span>
+              <span class="kpi-value" id="kpi-air">0</span>
+              <span class="kpi-unit">m³</span>
+            </div>
+            <p class="kpi-sub" id="kpi-air-helper">Below 60 µg/m³ daily limit (~16,667 m³/g)</p>
+          </article>
+        </div>
+
+        <!-- Disclaimer Ribbon -->
+        <div class="disclaimer-ribbon" role="note">
+          <span class="disclaimer-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10A8 8 0 1 1 2 10a8 8 0 0 1 16 0Zm-7-4a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM9 9a1 1 0 0 0 0 2v3a1 1 0 0 0 1 1h1a1 1 0 1 0 0-2v-3a1 1 0 0 0-1-1H9Z" clip-rule="evenodd"/></svg>
+          </span>
+          <p>
+            Per-unit emissions vary by brand, chemical mix, and size. Even certified green crackers generally emit
+            <strong>~50–70%</strong> of the particulate matter of conventional crackers.
+            <button type="button" class="cite-badge" data-cite="4" aria-label="Source 4: Methodology and green crackers">[4]</button>
+            Figures are transparent estimates meant to spark collective habits, not direct household measurements.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Calculator Grid Section -->
+    <section id="calculator" class="calc-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Step 1 · Select What You're Skipping</p>
+            <h2 class="section-title">Estimate Your Avoided Smoke</h2>
+            <p class="section-desc">
+              Tap <strong>+</strong> on any firecracker you would normally light—or tap an illustration to preview its spark animation.
+            </p>
+          </div>
+          <div class="total-pill" id="total-units-pill" aria-live="polite">
+            <span id="total-units-count">0</span> <span id="total-units-word" style="color:inherit;">items</span> skipped
+          </div>
+        </div>
+
+        <!-- Quick Preset Chips -->
+        <div class="preset-bar" role="group" aria-label="Quick household presets">
+          <span class="preset-label">Try a preset:</span>
+          <div id="preset-chips" class="preset-chips"></div>
+          <button type="button" class="chip chip-reset" id="btn-reset-all">Reset All</button>
+        </div>
+
+        <!-- 8 Firecracker Cards injected by app.js -->
+        <div id="cracker-grid" class="cracker-grid" role="list"></div>
+
+        <div class="calc-cta-strip">
+          <p id="calc-summary-line" class="calc-summary-line">
+            Add firecrackers above, or skip straight ahead to sign a general firecracker-free pledge.
+          </p>
+          <a href="#certificate" class="btn btn-primary">
+            Personalize Your Certificate →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Personalized Pledge Certificate Generator -->
+    <section id="certificate" class="cert-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Step 2 · Make It Official</p>
+            <h2 class="section-title">Your Pledge Certificate</h2>
+            <p class="section-desc">
+              Customize your name, neighborhood or housing society, and format. Everything renders crisply right on your device.
+            </p>
+          </div>
+        </div>
+
+        <div class="cert-layout">
+          <!-- Form Column -->
+          <div class="cert-form-card">
+            <form id="pledge-form" novalidate>
+              <div class="field-group">
+                <label for="input-name" class="field-label">
+                  Full Name <span class="req" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="input-name"
+                  name="fullName"
+                  class="field-input"
+                  placeholder="e.g., Ananya Kulkarni or शर्मा परिवार"
+                  maxlength="50"
+                  autocomplete="name"
+                  required
+                />
+                <div class="field-meta">
+                  <span class="field-error" id="name-error" role="alert"></span>
+                  <span class="char-count" id="name-count">0/50</span>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="input-location" class="field-label">
+                  City / Housing Society / Group <span class="opt">(optional)</span>
+                </label>
+                <input
+                  type="text"
+                  id="input-location"
+                  name="location"
+                  class="field-input"
+                  placeholder="e.g., Your City or Housing Society"
+                  maxlength="45"
+                  autocomplete="address-level2"
+                />
+                <div class="field-meta">
+                  <span></span>
+                  <span class="char-count" id="location-count">0/45</span>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="input-occasion" class="field-label">Occasion</label>
+                <select id="input-occasion" name="occasion" class="field-input field-select">
+                  <option value="New Year 2027" selected>New Year 2027</option>
+                  <option value="Diwali">Diwali</option>
+                  <option value="Weddings &amp; Celebrations">Weddings &amp; Celebrations</option>
+                  <option value="Year-Round Pledge">Year-Round Pledge</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label">Certificate Format</span>
+                <div class="format-toggle" role="radiogroup" aria-label="Certificate format">
+                  <button
+                    type="button"
+                    class="format-btn is-active"
+                    data-format="landscape"
+                    role="radio"
+                    aria-checked="true"
+                  >
+                    <span class="format-title">Certificate</span>
+                    <span class="format-dim">Landscape 1600×1130</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="format-btn"
+                    data-format="square"
+                    role="radio"
+                    aria-checked="false"
+                  >
+                    <span class="format-title">WhatsApp Card</span>
+                    <span class="format-dim">Square 1080×1080</span>
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block" id="btn-generate">
+                Generate / Update Certificate
+              </button>
+
+              <div class="cert-secondary-actions">
+                <button type="button" class="btn btn-teal-soft" id="btn-download">
+                  <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.75 2.75a.75.75 0 0 0-1.5 0v8.614L6.295 8.235a.75.75 0 1 0-1.09 1.03l4.25 4.5a.75.75 0 0 0 1.09 0l4.25-4.5a.75.75 0 0 0-1.09-1.03l-2.955 3.129V2.75Z"/><path d="M3.5 12.75a.75.75 0 0 0-1.5 0v2.5A2.75 2.75 0 0 0 4.75 18h10.5A2.75 2.75 0 0 0 18 15.25v-2.5a.75.75 0 0 0-1.5 0v2.5c0 .69-.56 1.25-1.25 1.25H4.75c-.69 0-1.25-.56-1.25-1.25v-2.5Z"/></svg>
+                  Download PNG
+                </button>
+                <button type="button" class="btn btn-whatsapp" id="btn-share">
+                  <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M13 4.5a2.5 2.5 0 1 1 .702 1.737L6.97 9.604a2.518 2.518 0 0 1 0 .792l6.733 3.367a2.5 2.5 0 1 1-.671 1.341l-6.733-3.367a2.5 2.5 0 1 1 0-3.475l6.733-3.366A2.52 2.52 0 0 1 13 4.5Z"/></svg>
+                  Share Certificate
+                </button>
+              </div>
+
+              <button type="button" class="btn btn-ghost btn-block" id="btn-copy-msg">
+                <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M7 3.5A1.5 1.5 0 0 1 8.5 2h3.879a1.5 1.5 0 0 1 1.06.44l3.122 3.12A1.5 1.5 0 0 1 17 6.622V12.5a1.5 1.5 0 0 1-1.5 1.5h-1v-3.379a3 3 0 0 0-.879-2.121L10.5 5.379A3 3 0 0 0 8.379 4.5H7v-1Z"/><path d="M4.5 6A1.5 1.5 0 0 0 3 7.5v9A1.5 1.5 0 0 0 4.5 18h7a1.5 1.5 0 0 0 1.5-1.5v-5.879a1.5 1.5 0 0 0-.44-1.06L9.44 6.439A1.5 1.5 0 0 0 8.378 6H4.5Z"/></svg>
+                <span id="copy-msg-label">Copy Share Message</span>
+              </button>
+
+              <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+              <p class="privacy-note">
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 1a3.5 3.5 0 0 0-3.5 3.5V7A1.5 1.5 0 0 0 3 8.5v5A1.5 1.5 0 0 0 4.5 15h7a1.5 1.5 0 0 0 1.5-1.5v-5A1.5 1.5 0 0 0 11.5 7V4.5A3.5 3.5 0 0 0 8 1Zm2 6V4.5a2 2 0 1 0-4 0V7h4Z" clip-rule="evenodd"/></svg>
+                Generated locally in your browser. Your name is never uploaded or stored.
+              </p>
+            </form>
+          </div>
+
+          <!-- Canvas Preview Column -->
+          <div class="cert-preview-card">
+            <div class="preview-header">
+              <span class="preview-badge" id="preview-badge">Live Preview · Landscape 1600×1130</span>
+              <span class="preview-id" id="preview-id">FFP-2027-PREVIEW</span>
+            </div>
+            <div class="canvas-stage" id="canvas-stage">
+              <canvas id="certificate-canvas" width="1600" height="1130" aria-label="Personalized Firecracker-Free Pledge certificate preview"></canvas>
+              <div id="celebrate-layer" class="celebrate-layer" aria-hidden="true"></div>
+            </div>
+            <p class="preview-hint">
+              Works cleanly with long names and Devanagari script. Print-ready PNG export with crisp high-DPI typography.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Firecracker-Free Pledge</strong>
+        <p>Built as a zero-build civic tool for cleaner air, quieter streets, and safer lungs.</p>
+      </div>
+      <div class="footer-links">
+        <button type="button" class="footer-link-btn" data-open-modal="sources-modal">Sources &amp; Methodology</button>
+        <a href="#calculator" class="footer-link">Calculator</a>
+        <a href="#certificate" class="footer-link">Certificate</a>
+        <button type="button" class="footer-link-btn" id="btn-print">Print Page</button>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>Educational estimates only — not direct household air measurements. Peer-reviewed baseline: Shah et al., <em>Lung India</em> (2019) <button type="button" class="cite-badge" data-cite="1">[1]</button>.</p>
+      <p class="footer-url">[YOUR_NETLIFY_URL]</p>
+    </div>
+  </footer>
+
+  <!-- Sticky Compact Mobile Bottom Bar (appears when total quantity > 0) -->
+  <div id="mobile-sticky-bar" class="mobile-sticky-bar" aria-live="polite" hidden>
+    <div class="mobile-bar-stats">
+      <div class="mobile-bar-primary"><span id="mob-pm25">0</span> g PM<sub>2.5</sub> avoided</div>
+      <div class="mobile-bar-sub">~<span id="mob-car">0</span> car hrs · <span id="mob-units">0</span> <span id="mob-unit-word">items</span></div>
+    </div>
+    <a href="#certificate" class="btn btn-primary btn-sm">Create Certificate →</a>
+  </div>
+
+  <!-- Shared Interactive Citation / Info Popover (desktop hover + mobile tap) -->
+  <div id="source-popover" class="source-popover" role="tooltip" hidden>
+    <div class="popover-head">
+      <span class="popover-tag" id="popover-tag">Source</span>
+      <button type="button" class="popover-close" id="popover-close" aria-label="Close citation">×</button>
+    </div>
+    <h3 class="popover-title" id="popover-title"></h3>
+    <p class="popover-body" id="popover-body"></p>
+    <div class="popover-links" id="popover-links"></div>
+  </div>
+
+  <!-- Sources & Methodology Modal -->
+  <div id="sources-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sources-modal-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <p class="modal-eyebrow">Transparent Data &amp; Equations</p>
+          <h2 id="sources-modal-title" class="modal-title">Sources &amp; Methodology</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="sources-modal" aria-label="Close modal">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-callout">
+          <strong>Intended for educational comparison, not direct household measurement.</strong>
+          Actual emissions vary by brand, moisture, chemical mix, firework size, wind speed, and distance from the plume.
+        </div>
+
+        <h3 class="modal-h3">1. Per-Unit Firecracker Comparison Table</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Firecracker</th>
+                <th>Active Wt.</th>
+                <th>Peak PM<sub>2.5</sub></th>
+                <th>Cig. Equiv.</th>
+                <th>Est. PM<sub>2.5</sub> / Unit</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="methodology-table-body"></tbody>
+          </table>
+        </div>
+
+        <h3 class="modal-h3">2. Equations &amp; Conversion Factors</h3>
+        <div class="formula-grid">
+          <div class="formula-card">
+            <h4>Total PM<sub>2.5</sub> Avoided (g)</h4>
+            <code>Σ (qty<sub>i</sub> × pm25_midpoint<sub>i</sub>)</code>
+            <p>Displayed alongside the low–high range summed across selected items.</p>
+          </div>
+          <div class="formula-card">
+            <h4>BS-VI Car-Driving Hours (PM<sub>2.5</sub> only)</h4>
+            <code>Total PM<sub>2.5</sub> (g) ÷ 0.12 g/hr</code>
+            <p>Assumes ~0.003 g PM<sub>2.5</sub>/km × 40 km/h city speed. <strong>Not CO₂.</strong></p>
+          </div>
+          <div class="formula-card">
+            <h4>Cigarette-Smoke Equivalent</h4>
+            <code>Σ (qty<sub>i</sub> × cig_equiv_midpoint<sub>i</sub>)</code>
+            <p>Uses CRF/IndiaSpend peak ratio against ~139 µg/m³ per cigarette in a 50 m³ closed room.</p>
+          </div>
+          <div class="formula-card">
+            <h4>Clean-Air Volume Protected (m³)</h4>
+            <code>(PM<sub>2.5</sub> g × 1,000,000) ÷ 60 µg/m³</code>
+            <p>Against India's 24-hr NAAQS limit (60 µg/m³). WHO 2021 guideline (15 µg/m³) is 4× stricter.</p>
+          </div>
+        </div>
+
+        <h3 class="modal-h3">3. Complete Reference List</h3>
+        <ol class="ref-list" id="modal-ref-list"></ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts (deferred, zero build step) -->
+  <script src="data.js" defer></script>
+  <script src="icons.js" defer></script>
+  <script src="certificate.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
